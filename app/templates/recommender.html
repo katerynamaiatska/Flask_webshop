@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recommender</title>
+</head>
+<body>
+    <h1>Welkom op de Recommender pagina!</h1>
+
+    {% if recommendations %}
+        <h2>Aanbevolen producten:</h2>
+        <ul>
+            {% for r in recommendations %}
+                <li>{{ r }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Geen aanbevelingen gevonden.</p>
+    {% endif %}
+
+</body>
+</html>

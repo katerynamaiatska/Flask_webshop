@@ -1,0 +1,20 @@
+venv/
+
+# Python кеш
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Секрети
+.env
+instance/
+
+# Файли баз даних
+*.sqlite3
+
+# MacOS
+.DS_Store
+
+# Windows
+Thumbs.db

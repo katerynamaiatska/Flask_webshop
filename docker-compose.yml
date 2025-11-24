@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:15
+    container_name: webshop_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  web:
+    build: .
+    container_name: webshop_flask
+    restart: unless-stopped
+    ports:
+      - "5010:5000"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      DB_HOST: db  # важливо для підключення з Flask
+    depends_on:
+      - db
+
+volumes:
+  db_data:
